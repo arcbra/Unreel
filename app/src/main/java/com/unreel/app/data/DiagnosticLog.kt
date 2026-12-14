@@ -9,11 +9,13 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Registro del modo diagnóstico, solo en memoria (se pierde al cerrar la app).
+ * Diagnostic mode log, kept in memory only (lost when the app process ends).
  *
- * El servicio de accesibilidad escribe aquí y la pantalla de Unreel lo lee. Funciona porque los
- * dos viven en el mismo proceso. Un StateFlow es un "valor observable": cuando cambia, la
- * pantalla se redibuja sola.
+ * The accessibility service writes here and the Unreel screen reads it. This works because both
+ * live in the same process. A StateFlow is an "observable value": when it changes, the screen
+ * redraws itself.
+ *
+ * The entries are technical (view IDs and blocks), so they are not translated.
  */
 object DiagnosticLog {
     private const val MAX_ENTRIES = 8
@@ -24,8 +26,8 @@ object DiagnosticLog {
     val entries: StateFlow<List<Entry>> = _entries.asStateFlow()
 
     fun add(title: String, lines: List<String> = emptyList()) {
-        val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
-        // Lo más nuevo arriba; guardamos solo las últimas MAX_ENTRIES.
+        val time = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+        // Newest first; keep only the last MAX_ENTRIES.
         _entries.value = (listOf(Entry(time, title, lines)) + _entries.value).take(MAX_ENTRIES)
     }
 
@@ -33,7 +35,7 @@ object DiagnosticLog {
         _entries.value = emptyList()
     }
 
-    /** Todo el registro como texto, para copiarlo y pegarlo (por ejemplo, en un issue). */
+    /** The whole log as text, to copy and paste (for example, into a GitHub issue). */
     fun asText(): String = _entries.value.joinToString("\n\n") { entry ->
         (listOf("[${entry.time}] ${entry.title}") + entry.lines).joinToString("\n")
     }

@@ -8,17 +8,18 @@ import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
+import com.unreel.app.R
 import com.unreel.app.data.DiagnosticLog
 import com.unreel.app.data.UnreelPrefs
 import com.unreel.app.rules.BlockRule
 import com.unreel.app.rules.Rules
 
 /**
- * El corazón de Unreel.
+ * The heart of Unreel.
  *
- * Android avisa a este servicio cada vez que cambia algo en la pantalla de Instagram o YouTube
- * (solo esas dos apps, ver res/xml/unreel_accessibility_service.xml). Miramos si la pantalla
- * actual es el visor de Reels/Shorts y, si lo es, pulsamos "atrás" por el usuario.
+ * Android notifies this service every time something changes on the Instagram or YouTube screen
+ * (only those two apps, see res/xml/unreel_accessibility_service.xml). We check whether the
+ * current screen is the Reels/Shorts viewer and, if so, press "back" for the user.
  */
 class UnreelAccessibilityService : AccessibilityService() {
 
@@ -34,7 +35,7 @@ class UnreelAccessibilityService : AccessibilityService() {
         val now = SystemClock.elapsedRealtime()
         val isNewScreen = event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
 
-        // Los cambios de contenido llegan muchas veces por segundo: no revisamos en cada uno.
+        // Content-change events arrive many times per second: we don't check every one.
         if (!isNewScreen && now - lastCheckAt < CHECK_INTERVAL_MS) return
         lastCheckAt = now
 
@@ -45,28 +46,29 @@ class UnreelAccessibilityService : AccessibilityService() {
             logViewIds(root)
         }
 
-        // Tras pulsar "atrás" esperamos un poco para no encadenar varios "atrás" seguidos.
+        // After pressing "back", wait a little so we don't fire several "back" presses in a row.
         if (now - lastBlockAt < BLOCK_COOLDOWN_MS) return
 
         for (rule in rules) {
             if (!UnreelPrefs.isRuleEnabled(this, rule.id)) continue
             if (matches(root, rule)) {
                 lastBlockAt = now
-                Log.i(TAG, "Regla '${rule.id}' activada: volviendo atrás")
+                Log.i(TAG, "Rule '${rule.id}' matched: going back")
                 if (UnreelPrefs.isDiagnosticMode(this)) {
-                    DiagnosticLog.add("🚫 Bloqueado: ${rule.appName} — ${rule.title}")
+                    DiagnosticLog.add("🚫 Blocked: ${rule.id}")
                 }
                 performGlobalAction(GLOBAL_ACTION_BACK)
-                Toast.makeText(this, "Unreel: ${rule.title.lowercase()}", Toast.LENGTH_SHORT).show()
+                val ruleTitle = getString(rule.titleRes)
+                Toast.makeText(this, getString(R.string.blocked_toast, ruleTitle), Toast.LENGTH_SHORT).show()
                 return
             }
         }
     }
 
     /**
-     * La regla se cumple si alguna de sus vistas está visible y ocupa la mayor parte de la
-     * pantalla. Lo del tamaño evita falsos positivos: por ejemplo, una fila pequeña de Shorts
-     * en la portada de YouTube no debe sacarte de la portada.
+     * The rule matches if any of its views is visible and covers most of the screen. The size
+     * check avoids false positives: for example, a small row of Shorts on the YouTube home page
+     * must not kick you out of the home page.
      */
     private fun matches(root: AccessibilityNodeInfo, rule: BlockRule): Boolean {
         val screenHeight = resources.displayMetrics.heightPixels
@@ -83,16 +85,17 @@ class UnreelAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Modo diagnóstico: guarda los identificadores de la pantalla actual para verlos en Unreel
-     * (y también los escribe en Logcat, filtro "tag:UnreelDiag", por si usas Android Studio).
-     * Sirve para descubrir los identificadores nuevos cuando Instagram o YouTube cambian.
+     * Diagnostic mode: stores the view IDs of the current screen so they can be seen in Unreel
+     * (and also writes them to Logcat, filter "tag:UnreelDiag", in case you use Android Studio).
+     * Used to discover the new IDs when Instagram or YouTube change.
+     * Only view IDs and class names are recorded, never on-screen text.
      */
     private fun logViewIds(root: AccessibilityNodeInfo) {
         val ids = linkedSetOf<String>()
         collectViewIds(root, ids, depth = 0)
-        Log.d(DIAG_TAG, "=== ${root.packageName}: ${ids.size} identificadores ===")
+        Log.d(DIAG_TAG, "=== ${root.packageName}: ${ids.size} view IDs ===")
         ids.forEach { Log.d(DIAG_TAG, it) }
-        DiagnosticLog.add("Pantalla de ${root.packageName} (${ids.size} identificadores)", ids.toList())
+        DiagnosticLog.add("Screen of ${root.packageName} (${ids.size} view IDs)", ids.toList())
     }
 
     private fun collectViewIds(node: AccessibilityNodeInfo, out: MutableSet<String>, depth: Int) {
@@ -105,7 +108,7 @@ class UnreelAccessibilityService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
-        // Obligatorio implementarlo; Unreel no necesita hacer nada aquí.
+        // Required by Android; Unreel has nothing to do here.
     }
 
     private companion object {

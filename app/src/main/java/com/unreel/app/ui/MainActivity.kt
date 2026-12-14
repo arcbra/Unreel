@@ -36,12 +36,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.unreel.app.R
 import com.unreel.app.data.DiagnosticLog
 import com.unreel.app.data.UnreelPrefs
 import com.unreel.app.rules.BlockRule
@@ -65,7 +67,7 @@ fun UnreelScreen() {
     val context = LocalContext.current
     var serviceEnabled by remember { mutableStateOf(isServiceEnabled(context)) }
 
-    // Al volver de los ajustes de Android, comprobamos de nuevo si el servicio está activo.
+    // When coming back from Android's settings, check again whether the service is enabled.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         serviceEnabled = isServiceEnabled(context)
     }
@@ -80,16 +82,16 @@ fun UnreelScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text("Unreel", style = MaterialTheme.typography.headlineLarge)
-            Text("Usa Instagram y YouTube sin Reels ni Shorts.")
+            Text(stringResource(R.string.tagline))
 
             ServiceStatusCard(serviceEnabled) {
                 context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
 
-            Text("Bloqueos", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.section_blocking), style = MaterialTheme.typography.titleMedium)
             Rules.all.forEach { rule -> RuleRow(rule) }
 
-            Text("Para desarrolladores", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.section_developers), style = MaterialTheme.typography.titleMedium)
             DiagnosticRow()
         }
     }
@@ -100,15 +102,11 @@ private fun ServiceStatusCard(enabled: Boolean, onOpenSettings: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (enabled) {
-                Text("✅ Unreel está activo", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.status_active), style = MaterialTheme.typography.titleMedium)
             } else {
-                Text("⚠️ Unreel está desactivado", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "Actívalo en Ajustes → Accesibilidad → Unreel. Si la opción sale en gris, " +
-                        "ve a Ajustes → Aplicaciones → Unreel → menú ⋮ → \"Permitir ajustes restringidos\" " +
-                        "y vuelve a intentarlo.",
-                )
-                Button(onClick = onOpenSettings) { Text("Abrir ajustes de accesibilidad") }
+                Text(stringResource(R.string.status_inactive), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.status_inactive_help))
+                Button(onClick = onOpenSettings) { Text(stringResource(R.string.open_accessibility_settings)) }
             }
         }
     }
@@ -119,8 +117,8 @@ private fun RuleRow(rule: BlockRule) {
     val context = LocalContext.current
     var checked by remember { mutableStateOf(UnreelPrefs.isRuleEnabled(context, rule.id)) }
     SwitchRow(
-        title = "${rule.appName}: ${rule.title}",
-        subtitle = rule.description,
+        title = "${rule.appName}: ${stringResource(rule.titleRes)}",
+        subtitle = stringResource(rule.descriptionRes),
         checked = checked,
     ) {
         checked = it
@@ -133,9 +131,8 @@ private fun DiagnosticRow() {
     val context = LocalContext.current
     var checked by remember { mutableStateOf(UnreelPrefs.isDiagnosticMode(context)) }
     SwitchRow(
-        title = "Modo diagnóstico",
-        subtitle = "Muestra aquí los identificadores de cada pantalla de Instagram y YouTube " +
-            "(y los bloqueos). Sirve para arreglar las reglas cuando esas apps cambian.",
+        title = stringResource(R.string.diagnostic_mode),
+        subtitle = stringResource(R.string.diagnostic_mode_description),
         checked = checked,
     ) {
         checked = it
@@ -149,27 +146,25 @@ private fun DiagnosticPanel() {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val entries by DiagnosticLog.entries.collectAsStateWithLifecycle()
+    val copiedText = stringResource(R.string.copied)
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (entries.isEmpty()) {
-                Text(
-                    "Aún no hay nada. Abre Instagram o YouTube, ve a la pantalla que quieras " +
-                        "(por ejemplo, un Reel) y vuelve aquí.",
-                )
+                Text(stringResource(R.string.diagnostic_empty))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     enabled = entries.isNotEmpty(),
                     onClick = {
                         clipboard.setText(AnnotatedString(DiagnosticLog.asText()))
-                        Toast.makeText(context, "Copiado", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, copiedText, Toast.LENGTH_SHORT).show()
                     },
-                ) { Text("Copiar todo") }
+                ) { Text(stringResource(R.string.copy_all)) }
                 OutlinedButton(
                     enabled = entries.isNotEmpty(),
                     onClick = { DiagnosticLog.clear() },
-                ) { Text("Borrar") }
+                ) { Text(stringResource(R.string.clear)) }
             }
             entries.forEach { entry ->
                 Text("[${entry.time}] ${entry.title}", style = MaterialTheme.typography.labelLarge)
@@ -193,7 +188,7 @@ private fun SwitchRow(title: String, subtitle: String, checked: Boolean, onChang
     }
 }
 
-/** ¿Ha activado el usuario el servicio de accesibilidad de Unreel? */
+/** Has the user enabled Unreel's accessibility service? */
 private fun isServiceEnabled(context: Context): Boolean {
     val expected = ComponentName(context, UnreelAccessibilityService::class.java)
     val enabled = Settings.Secure.getString(

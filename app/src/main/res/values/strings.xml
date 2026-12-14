@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Default (English) texts. Translations live in values-<language>/strings.xml (e.g. values-es). -->
 <resources>
     <string name="app_name">Unreel</string>
-    <string name="accessibility_description">Unreel usa la accesibilidad solo para detectar cuándo abres Reels en Instagram o Shorts en YouTube y sacarte de ahí. Solo actúa en esas dos apps, no guarda lo que hay en pantalla y no envía nada a internet.</string>
+    <string name="accessibility_description">Unreel uses accessibility only to detect when you open Reels on Instagram or Shorts on YouTube and take you out of them. It only acts on those two apps, does not store what is on screen and sends nothing to the internet.</string>
+
+    <string name="tagline">Use Instagram and YouTube without Reels or Shorts.</string>
+    <string name="status_active">✅ Unreel is active</string>
+    <string name="status_inactive">⚠️ Unreel is turned off</string>
+    <string name="status_inactive_help">Turn it on in Settings → Accessibility → Unreel. If the option is greyed out, go to Settings → Apps → Unreel → ⋮ menu → \"Allow restricted settings\" and try again.</string>
+    <string name="open_accessibility_settings">Open accessibility settings</string>
+
+    <string name="section_blocking">Blocking</string>
+    <string name="section_developers">For developers</string>
+
+    <string name="rule_instagram_reels_title">Block Reels</string>
+    <string name="rule_instagram_reels_description">If the Reels viewer opens, go back.</string>
+    <string name="rule_youtube_shorts_title">Block Shorts</string>
+    <string name="rule_youtube_shorts_description">If the Shorts player opens, go back.</string>
+    <string name="blocked_toast">Unreel: %1$s blocked</string>
+
+    <string name="diagnostic_mode">Diagnostic mode</string>
+    <string name="diagnostic_mode_description">Shows the view IDs of every Instagram and YouTube screen here (and each block). Use it to fix the rules when those apps change.</string>
+    <string name="diagnostic_empty">Nothing yet. Open Instagram or YouTube, go to the screen you want (for example, a Reel) and come back here.</string>
+    <string name="copy_all">Copy all</string>
+    <string name="clear">Clear</string>
+    <string name="copied">Copied</string>
 </resources>

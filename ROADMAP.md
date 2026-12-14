@@ -1,125 +1,123 @@
-# Hoja de ruta de Unreel
+# Unreel roadmap
 
-Objetivo: tener en Android, gratis y con código libre, las funciones de SocialLite, y mejorarlas usando las apps
-nativas en lugar de la web.
+Goal: bring SocialLite's features to Android, for free and as open source, and improve on them by working with the
+native apps instead of the websites.
 
-Cada versión tiene una lista de tareas y un **"Listo cuando"**: lo que hay que comprobar en un móvil real para darla por
-terminada. Las versiones están ordenadas por prioridad, pero se puede cambiar el orden.
+Each version has a task list and a **"Done when"**: what to check on a real phone before calling it finished. Versions
+are ordered by priority, but the order can change.
 
-Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
+Legend: `[ ]` to do · `[~]` in progress · `[x]` done
 
 ---
 
-## Fase 0 — Infraestructura
+## Phase 0 — Infrastructure
 
-Antes de añadir funciones: que el proyecto compile, se pueda probar cómodamente y esté publicado.
+Before adding features: the project must build, be easy to test and be published.
 
-- [~] Esqueleto del proyecto (Gradle, manifest, servicio de accesibilidad, pantalla de ajustes)
-- [ ] Primera compilación correcta
-- [x] Añadir `LICENSE` con el texto oficial de la GPL-3.0
-- [ ] Crear el repositorio público `Unreel` en GitHub y subir el código
-- [~] GitHub Actions: compilar el APK en cada *push* y publicarlo en una *release* de desarrollo descargable desde
-      el móvil
-- [~] Clave de firma fija para las versiones de desarrollo, guardada como secreto de GitHub, para poder actualizar
-      la app sin desinstalarla
-- [~] Modo diagnóstico visible **dentro de la app** (lista de identificadores con botón de copiar), además de Logcat
-- [ ] Icono de la app
+- [~] Project skeleton (Gradle, manifest, accessibility service, settings screen)
+- [x] First successful build (GitHub Actions)
+- [x] Add `LICENSE` with the official GPL-3.0 text
+- [x] Create the public `Unreel` repository on GitHub and push the code
+- [x] GitHub Actions: build the APK on every push and publish it to a development release downloadable from the phone
+- [~] Fixed signing key for development builds, stored as a GitHub secret, so the app can be updated without
+      uninstalling
+- [~] Diagnostic mode visible **inside the app** (list of view IDs with a copy button), in addition to Logcat
+- [x] English as the main language, with a Spanish translation
+- [ ] App icon
 
-**Listo cuando:** desde el móvil Android se descarga el APK de GitHub, se instala por encima de la versión anterior y
-el diagnóstico se ve sin ordenador.
+**Done when:** the APK is downloaded from GitHub on the Android phone, installs over the previous version and the
+diagnostic log can be read without a computer.
 
-## v0.1 — Bloqueo básico
+## v0.1 — Basic blocking
 
-- [~] Bloquear el visor de Reels en Instagram (vuelve atrás)
-- [~] Bloquear el reproductor de Shorts en YouTube (vuelve atrás)
-- [ ] Verificar y corregir los identificadores de vista con el modo diagnóstico (ahora tienen `TODO`)
-- [ ] Probar que **no** hay falsos positivos: portada de YouTube con la fila de Shorts, feed de Instagram con vídeos
-      normales, historias, mensajes, perfil
+- [~] Block the Reels viewer on Instagram (goes back)
+- [~] Block the Shorts player on YouTube (goes back)
+- [ ] Verify and fix the view IDs with diagnostic mode (currently marked `TODO`)
+- [ ] Check there are **no** false positives: YouTube home page with the Shorts row, Instagram feed with regular
+      videos, stories, messages, profile
 
-**Listo cuando:** abrir Reels o Shorts desde la pestaña, un enlace o la portada te saca siempre, y el resto de las
-apps se usa con normalidad durante un día.
+**Done when:** opening Reels or Shorts from the tab, a link or the home page always kicks you out, and the rest of the
+apps work normally for a whole day.
 
-## v0.2 — Instagram más limpio
+## v0.2 — Cleaner Instagram
 
-- [ ] Bloquear **Explorar** (la cuadrícula de la pestaña Buscar), manteniendo la barra de búsqueda
-- [ ] **Reel recibido por mensaje:** dejar ver ese Reel, pero bloquear al deslizar al siguiente. Idea: recordar que
-      la pantalla anterior era un chat y bloquear solo cuando cambia el vídeo.
-- [ ] Lo mismo para un Short recibido en YouTube
-- [ ] Mensaje propio de Unreel al bloquear (pantalla breve en lugar del aviso flotante)
+- [ ] Block **Explore** (the grid in the Search tab), keeping the search bar
+- [ ] **Reel received in a message:** allow watching that Reel, but block swiping to the next one. Idea: remember that
+      the previous screen was a chat and only block when the video changes.
+- [ ] The same for a Short received on YouTube
+- [ ] Unreel's own message when blocking (a short screen instead of the toast)
 
-**Listo cuando:** se puede buscar a una persona sin ver Explorar, y ver un Reel enviado por un amigo sin poder seguir
-deslizando.
+**Done when:** you can search for a person without seeing Explore, and watch a Reel sent by a friend without being
+able to keep swiping.
 
-## v0.3 — Tiempo y pausas
+## v0.3 — Time and breaks
 
-- [ ] **Temporizador de sesión:** contador visible mientras usas Instagram o YouTube (capa flotante del servicio de
-      accesibilidad, `TYPE_ACCESSIBILITY_OVERLAY`)
-- [ ] **Límite diario** por app, con aviso al llegar
-- [ ] **Post Mode:** pausar todos los bloqueos 10 minutos para publicar, con cuenta atrás en una notificación
-- [ ] **Sleep Mode:** bloqueo total de las apps elegidas entre dos horas (p. ej. 23:30–7:00)
+- [ ] **Session timer:** visible counter while using Instagram or YouTube (floating layer from the accessibility
+      service, `TYPE_ACCESSIBILITY_OVERLAY`)
+- [ ] **Daily limit** per app, with a warning when reached
+- [ ] **Post Mode:** pause all blocking for 10 minutes to post, with a countdown in a notification
+- [ ] **Sleep Mode:** fully block the chosen apps between two times (e.g. 23:30–7:00)
 
-**Listo cuando:** se puede publicar un Reel propio con el Post Mode y, a la hora fijada, Instagram queda bloqueado
-hasta la mañana.
+**Done when:** you can post your own Reel using Post Mode and, at the set time, Instagram stays blocked until morning.
 
-## v0.4 — Controles avanzados
+## v0.4 — Advanced controls
 
-- [ ] **Ocultar el feed o los sugeridos** tapándolos con una capa encima (no se puede modificar otra app, pero sí
-      dibujar por encima)
-- [ ] **Modo solo mensajes:** al abrir Instagram, ir directo a los mensajes y bloquear el resto
-- [ ] **Hard Mode:** que desactivar Unreel o sus bloqueos cueste esfuerzo (esperar, escribir una frase…)
-- [ ] Escala de grises opcional mientras usas esas apps
+- [ ] **Hide the feed or suggestions** by covering them with a layer on top (other apps can't be modified, but we can
+      draw over them)
+- [ ] **Messages-only mode:** opening Instagram goes straight to messages and blocks everything else
+- [ ] **Hard Mode:** make turning off Unreel or its blocks take effort (waiting, typing a sentence…)
+- [ ] Optional greyscale while using those apps
 
-**Listo cuando:** con el modo solo mensajes activo se puede chatear con normalidad pero no se ve ninguna otra
-pantalla.
+**Done when:** with messages-only mode on, you can chat normally but can't see any other screen.
 
-## v0.5 — Estadísticas locales
+## v0.5 — Local statistics
 
-- [ ] Tiempo por app y por día, Reels/Shorts bloqueados, tendencia semanal
-- [ ] Todo guardado solo en el móvil (Room o DataStore), con opción de borrarlo
+- [ ] Time per app and per day, Reels/Shorts blocked, weekly trend
+- [ ] Everything stored only on the phone (Room or DataStore), with an option to delete it
 
-**Listo cuando:** la pantalla de estadísticas muestra datos reales de una semana de uso.
+**Done when:** the statistics screen shows real data from a week of use.
 
-## v0.6 — Navegador filtrado (como SocialLite)
+## v0.6 — Filtered browser (like SocialLite)
 
-Para quien prefiera no tener las apps nativas, o para redes cuya app no se pueda controlar bien.
+For people who prefer not to have the native apps, or for networks whose app can't be controlled well.
 
-- [ ] Pestañas de Instagram y YouTube en un `WebView` dentro de Unreel
-- [ ] Reglas de CSS/JS para ocultar Reels, Shorts, Explorar, sugeridos y anuncios, y redirecciones de URL
-      (`/reels/` → inicio, `/shorts/` → reproductor normal)
-- [ ] Sesiones separadas por cuenta
-- [ ] Opción "Abrir en Unreel" al detectar que se abre la app nativa
+- [ ] Instagram and YouTube tabs in a `WebView` inside Unreel
+- [ ] CSS/JS rules to hide Reels, Shorts, Explore, suggestions and ads, plus URL redirects (`/reels/` → home,
+      `/shorts/` → normal player)
+- [ ] Separate sessions per account
+- [ ] "Open in Unreel" option when the native app is opened
 
-**Listo cuando:** se puede usar Instagram entero en Unreel (feed, mensajes, perfil) sin ver ningún Reel.
+**Done when:** you can use all of Instagram inside Unreel (feed, messages, profile) without seeing a single Reel.
 
-## Más adelante
+## Later
 
-- [ ] Más redes: TikTok (bloqueo total), Facebook, Snapchat (Spotlight), X y Reddit
-- [ ] **Reglas actualizables** sin publicar versión nueva (descarga desde GitHub; requiere permiso `INTERNET`, decisión
-      pendiente)
-- [ ] Traducciones (inglés primero)
-- [ ] Publicar en **F-Droid**
-- [ ] Extensión de navegador para ordenador con las mismas reglas
-- [ ] Control parental (gestionar los bloqueos de otro móvil)
+- [ ] More networks: TikTok (full block), Facebook, Snapchat (Spotlight), X and Reddit
+- [ ] **Updatable rules** without releasing a new version (download from GitHub; needs the `INTERNET` permission,
+      decision pending)
+- [ ] More translations
+- [ ] Publish on **F-Droid**
+- [ ] Desktop browser extension with the same rules
+- [ ] Parental controls (manage another phone's blocks)
 
-## Funciones de SocialLite y dónde quedan
+## SocialLite features and where they land
 
 | SocialLite | Unreel |
 |---|---|
-| Sin Reels ni Shorts | v0.1 |
-| Sin Explorar | v0.2 |
-| Ver un vídeo enviado, sin seguir deslizando | v0.2 |
-| Temporizador, límites | v0.3 |
+| No Reels or Shorts | v0.1 |
+| No Explore | v0.2 |
+| Watch a video someone sent you, without swiping on | v0.2 |
+| Timer, limits | v0.3 |
 | Post Mode (10 min) | v0.3 |
 | Sleep Mode | v0.3 |
-| Ocultar feed, sugeridos, historias o comentarios | v0.4 |
-| Modo solo DMs | v0.4 |
+| Hide feed, suggestions, stories or comments | v0.4 |
+| DMs-only mode | v0.4 |
 | Hard Mode | v0.4 |
-| Escala de grises | v0.4 |
-| Estadísticas de uso | v0.5 |
-| Navegador con la web filtrada | v0.6 |
-| Varias cuentas de Instagram | Ya lo hace la app nativa (en el navegador filtrado, v0.6) |
-| Audio en segundo plano y PiP en YouTube | No previsto (función de YouTube Premium) |
-| Notificaciones de Instagram y Snapchat | Ya las da la app nativa |
-| Filtrado de posts con IA | No previsto por ahora |
-| Más redes | Más adelante |
-| Control parental | Más adelante |
+| Greyscale | v0.4 |
+| Usage statistics | v0.5 |
+| Browser with filtered websites | v0.6 |
+| Multiple Instagram accounts | Already handled by the native app (in the filtered browser, v0.6) |
+| YouTube background audio and PiP | Not planned (a YouTube Premium feature) |
+| Instagram and Snapchat notifications | Already provided by the native app |
+| AI post filtering | Not planned for now |
+| More networks | Later |
+| Parental controls | Later |

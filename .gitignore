@@ -1,4 +1,4 @@
-# Gradle y Android Studio
+# Gradle and Android Studio
 .gradle/
 build/
 /app/build/
@@ -10,14 +10,14 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# Firmas y claves: nunca al repositorio
+# Signing keys: never commit them
 *.jks
 *.keystore
 keystore.properties
 
-# Sistema
+# OS files
 .DS_Store
 Thumbs.db
 
-# Clave de firma y sus contraseñas (se guardan como secretos de GitHub)
+# Signing key and its passwords (stored as GitHub secrets)
 secrets/

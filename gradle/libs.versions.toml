@@ -1,5 +1,5 @@
-# Versiones de todas las dependencias en un solo sitio.
-# Android Studio te avisará si hay versiones más nuevas; puedes actualizarlas desde aquí.
+# Versions of every dependency in one place.
+# Android Studio will tell you when newer versions exist; update them here.
 [versions]
 agp = "8.7.3"
 kotlin = "2.1.0"

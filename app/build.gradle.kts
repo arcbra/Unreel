@@ -11,8 +11,8 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        // Identificador único de la app. Cámbialo ANTES de la primera versión pública si quieres otro:
-        // después, cambiarlo hace que Android lo trate como una app distinta.
+        // Unique app identifier. Change it BEFORE the first public release if you want another one:
+        // changing it afterwards makes Android treat it as a different app.
         applicationId = "com.unreel.app"
         minSdk = 26        // Android 8.0
         targetSdk = 35
@@ -20,10 +20,10 @@ android {
         versionName = "0.1.0"
     }
 
-    // Clave de firma fija para las compilaciones de GitHub Actions (ver .github/workflows/build.yml).
-    // Si no existe la variable UNREEL_KEYSTORE_PATH (por ejemplo en Android Studio), se usa la
-    // clave de depuración normal. Ojo: un APK firmado con una clave no se puede instalar encima de
-    // otro firmado con otra; habría que desinstalar primero.
+    // Fixed signing key for GitHub Actions builds (see .github/workflows/build.yml).
+    // If UNREEL_KEYSTORE_PATH is not set (e.g. in Android Studio), the normal debug key is used.
+    // Note: an APK signed with one key can't be installed over one signed with another key;
+    // you would have to uninstall first.
     val keystorePath: String? = System.getenv("UNREEL_KEYSTORE_PATH")
     signingConfigs {
         if (keystorePath != null) {

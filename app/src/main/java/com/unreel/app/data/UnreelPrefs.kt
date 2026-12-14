@@ -4,7 +4,7 @@ package com.unreel.app.data
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Ajustes guardados en el propio móvil. Unreel no tiene servidor ni cuentas. */
+/** Settings stored on the phone itself. Unreel has no server and no accounts. */
 object UnreelPrefs {
     private const val FILE = "unreel_prefs"
     private const val KEY_DIAGNOSTIC = "diagnostic_mode"
@@ -12,7 +12,7 @@ object UnreelPrefs {
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    /** Todas las reglas vienen activadas por defecto. */
+    /** Every rule is enabled by default. */
     fun isRuleEnabled(context: Context, ruleId: String): Boolean =
         prefs(context).getBoolean("rule_$ruleId", true)
 

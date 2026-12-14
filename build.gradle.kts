@@ -1,4 +1,4 @@
-// Archivo de nivel superior: solo declara los plugins; cada módulo los aplica.
+// Top-level build file: only declares the plugins; each module applies them.
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false

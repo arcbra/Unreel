@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish translation. -->
+<resources>
+    <string name="accessibility_description">Unreel usa la accesibilidad solo para detectar cuándo abres Reels en Instagram o Shorts en YouTube y sacarte de ahí. Solo actúa en esas dos apps, no guarda lo que hay en pantalla y no envía nada a internet.</string>
+
+    <string name="tagline">Usa Instagram y YouTube sin Reels ni Shorts.</string>
+    <string name="status_active">✅ Unreel está activo</string>
+    <string name="status_inactive">⚠️ Unreel está desactivado</string>
+    <string name="status_inactive_help">Actívalo en Ajustes → Accesibilidad → Unreel. Si la opción sale en gris, ve a Ajustes → Aplicaciones → Unreel → menú ⋮ → \"Permitir ajustes restringidos\" y vuelve a intentarlo.</string>
+    <string name="open_accessibility_settings">Abrir ajustes de accesibilidad</string>
+
+    <string name="section_blocking">Bloqueos</string>
+    <string name="section_developers">Para desarrolladores</string>
+
+    <string name="rule_instagram_reels_title">Bloquear Reels</string>
+    <string name="rule_instagram_reels_description">Si se abre el visor de Reels, vuelve atrás.</string>
+    <string name="rule_youtube_shorts_title">Bloquear Shorts</string>
+    <string name="rule_youtube_shorts_description">Si se abre el reproductor de Shorts, vuelve atrás.</string>
+    <string name="blocked_toast">Unreel: %1$s bloqueado</string>
+
+    <string name="diagnostic_mode">Modo diagnóstico</string>
+    <string name="diagnostic_mode_description">Muestra aquí los identificadores de cada pantalla de Instagram y YouTube (y cada bloqueo). Sirve para arreglar las reglas cuando esas apps cambian.</string>
+    <string name="diagnostic_empty">Aún no hay nada. Abre Instagram o YouTube, ve a la pantalla que quieras (por ejemplo, un Reel) y vuelve aquí.</string>
+    <string name="copy_all">Copiar todo</string>
+    <string name="clear">Borrar</string>
+    <string name="copied">Copiado</string>
+</resources>

@@ -1,90 +1,92 @@
 # CLAUDE.md — Unreel
 
-Contexto para Claude Code. Léelo antes de tocar nada.
+Context for Claude Code. Read it before touching anything.
 
-## Qué es
+## What it is
 
-Unreel es una app de **Android** libre (GPL-3.0-or-later) y gratuita que bloquea los Reels de Instagram y los Shorts de
-YouTube **dentro de las apps oficiales**, usando el servicio de accesibilidad de Android. Es un clon funcional de la app
-comercial SocialLite, hecho "en sala limpia".
+Unreel is a free and open-source (GPL-3.0-or-later) **Android** app that blocks Instagram Reels and YouTube Shorts
+**inside the official apps**, using Android's accessibility service. It is a "clean-room" functional clone of the
+commercial app SocialLite.
 
-- Autor: Marc. Habla español: **responde, comenta el código y escribe los textos de la interfaz en español**.
-- Marc **está aprendiendo Kotlin con este proyecto**. Explica el porqué de los cambios, no solo el qué, y prefiere
-  código simple y legible a abstracciones ingeniosas.
-- Trabaja en Windows. Su móvil diario es un iPhone; para probar usa un **móvil Android real** (no emulador).
+- Author: Marc (GitHub `arcbra`).
+- **Language:** all code, comments, commit messages, documentation and UI texts are in **English**. UI texts live in
+  `res/values/strings.xml` with a Spanish translation in `res/values-es/strings.xml`: add every new string to both.
+  **Talk to Marc in Spanish** in the chat.
+- Marc is **learning Kotlin with this project**. Explain the why of each change, not just the what, and prefer simple,
+  readable code over clever abstractions.
+- He works on Windows. His daily phone is an iPhone; he tests on a **real Android phone** (no emulator).
 
-## Reglas del proyecto (no negociables)
+## Project rules (non-negotiable)
 
-1. **Sala limpia:** no uses código, recursos, textos ni diseño de SocialLite. Las funciones se deducen de fuentes
-   públicas (ver `docs/investigacion.md`). No descompiles su APK ni su IPA.
-2. **Privacidad:** nada de analítica, rastreo, anuncios, cuentas ni peticiones de red. Ningún permiso `INTERNET`
-   salvo que Marc lo decida explícitamente (por ejemplo, para descargar reglas en el futuro).
-3. **Licencia GPL-3.0:** cada archivo de código empieza con `// SPDX-License-Identifier: GPL-3.0-or-later`. Se puede
-   reutilizar código de proyectos con licencia compatible (p. ej. Scrolless, GPL-3.0) **citando la fuente** en el
-   archivo y en el README.
-4. **Mínimo alcance del servicio de accesibilidad:** solo escucha los paquetes listados en
-   `res/xml/unreel_accessibility_service.xml`. No guardes ni registres contenido de la pantalla (texto, mensajes);
-   el modo diagnóstico solo vuelca **identificadores de vistas**.
+1. **Clean room:** don't use SocialLite's code, assets, texts or design. Features are inferred from public sources
+   (see `docs/research.md`). Don't decompile their APK or IPA.
+2. **Privacy:** no analytics, tracking, ads, accounts or network requests. No `INTERNET` permission unless Marc
+   explicitly decides so (e.g. to download rules in the future).
+3. **GPL-3.0 license:** every code file starts with `// SPDX-License-Identifier: GPL-3.0-or-later`. Code from projects
+   with a compatible license (e.g. Scrolless, GPL-3.0) may be reused **crediting the source** in the file and in the
+   README.
+4. **Minimal accessibility scope:** the service only listens to the packages listed in
+   `res/xml/unreel_accessibility_service.xml`. Don't store or log on-screen content (text, messages); diagnostic mode
+   only records **view IDs** and class names.
 
-## Arquitectura
+## Architecture
 
 ```
 app/src/main/
-├── AndroidManifest.xml                       Actividad principal + declaración del servicio
-├── res/xml/unreel_accessibility_service.xml  Qué eventos y qué apps escucha el servicio
-├── res/values/strings.xml                    Nombre y descripción que ve el usuario en Accesibilidad
+├── AndroidManifest.xml                       Main activity + service declaration
+├── res/xml/unreel_accessibility_service.xml  Which events and apps the service listens to
+├── res/values/strings.xml                    UI texts (English); values-es/ has the Spanish translation
 └── java/com/unreel/app/
-    ├── service/UnreelAccessibilityService.kt El núcleo: detecta y pulsa "atrás"
-    ├── rules/BlockRule.kt                    Lista de reglas (paquete + identificadores de vista)
-    ├── data/UnreelPrefs.kt                   Ajustes en SharedPreferences
-    ├── data/DiagnosticLog.kt                 Registro del modo diagnóstico (en memoria)
-    └── ui/MainActivity.kt                    Pantalla única en Jetpack Compose (estado, interruptores)
+    ├── service/UnreelAccessibilityService.kt The core: detects and presses "back"
+    ├── rules/BlockRule.kt                    List of rules (package + view IDs)
+    ├── data/UnreelPrefs.kt                   Settings in SharedPreferences
+    ├── data/DiagnosticLog.kt                 Diagnostic mode log (in memory)
+    └── ui/MainActivity.kt                    Single Jetpack Compose screen (status, switches, diagnostics)
 ```
 
-**Cómo bloquea:** en cada evento de Instagram/YouTube, el servicio busca en la pantalla las vistas de `BlockRule.viewIds`.
-Si alguna es visible y ocupa ≥ 60 % del alto de pantalla (para no confundir el visor con una fila pequeña de Shorts en
-la portada), llama a `performGlobalAction(GLOBAL_ACTION_BACK)`. Hay una espera de 1,5 s entre bloqueos y los eventos
-de cambio de contenido se revisan como mucho cada 300 ms.
+**How blocking works:** on every Instagram/YouTube event, the service looks for the views in `BlockRule.viewIds`. If
+one is visible and covers ≥ 60 % of the screen height (so a small row of Shorts on the home page isn't mistaken for the
+viewer), it calls `performGlobalAction(GLOBAL_ACTION_BACK)`. There's a 1.5 s cooldown between blocks and content-change
+events are checked at most every 300 ms.
 
-**Modo diagnóstico:** con el interruptor activado, al cambiar de pantalla se guardan los identificadores de vista en
-`DiagnosticLog` (se ven en la pantalla de Unreel) y en Logcat (tag `UnreelDiag`). También se registra cada bloqueo. Así se descubren los identificadores nuevos cuando Instagram o YouTube se actualizan.
+**Diagnostic mode:** when the switch is on, on every screen change the view IDs are stored in `DiagnosticLog` (shown
+on the Unreel screen, with a "Copy all" button) and written to Logcat (tag `UnreelDiag`). Each block is logged too.
+Marc copies the log and pastes it in the chat to adjust the rules.
 
-## Estado actual (14/12/2026)
+## Current status (14/12/2026)
 
-- v0.1 escrita **pero nunca compilada ni probada**. Lo primero es conseguir que compile y probarla en el móvil.
-- Los identificadores de `BlockRule.kt` salen de otros proyectos y **no están verificados** con las versiones
-  actuales de Instagram y YouTube (marcados con `TODO`).
-- `LICENSE` (GPL-3.0) ya está en el repo. No hay `gradlew`/`gradle-wrapper.jar`.
-  Android Studio no los necesita para abrir el proyecto; si hace falta el wrapper, genéralo con `gradle wrapper`.
-- **Forma de probar elegida: GitHub Actions** (`.github/workflows/build.yml`). Cada *push* a `main` compila el APK y lo
-  publica en la release `dev`; Marc lo descarga e instala desde el móvil. Su PC anda justo de espacio en disco, así
-  que no cuentes con Android Studio ni emulador.
-- Firma: los APK de Actions se firman con una clave fija (secretos `UNREEL_KEYSTORE_BASE64`, `UNREEL_KEYSTORE_PASSWORD`,
-  `UNREEL_KEY_ALIAS`, `UNREEL_KEY_PASSWORD`). La clave y las contraseñas están en `secrets/` (ignorada por git):
-  **nunca la subas ni muestres su contenido**.
-- El modo diagnóstico también se muestra **dentro de la app** (`data/DiagnosticLog.kt`, con botón "Copiar todo"):
-  Marc copia el registro y lo pega en el chat para ajustar las reglas.
-- Repositorio: `arcbra/Unreel` en GitHub (público).
+- v0.1 builds on GitHub Actions (first green build on 14/12/2026) but has **not been tested on a phone yet**. Next
+  job: Marc installs it and sends the diagnostic log.
+- The view IDs in `BlockRule.kt` come from other projects and are **not verified** against the current Instagram and
+  YouTube versions (marked `TODO`).
+- There's no `gradlew`/`gradle-wrapper.jar`. CI uses a Gradle installed by `gradle/actions/setup-gradle`; if the
+  wrapper is needed, generate it with `gradle wrapper`.
+- **Chosen way to test: GitHub Actions** (`.github/workflows/build.yml`). Every push to `main` builds the APK and
+  publishes it to the `dev` release; Marc downloads and installs it from the phone. His PC is short on disk space, so
+  don't count on Android Studio or an emulator.
+- Signing: Actions APKs are signed with a fixed key (secrets `UNREEL_KEYSTORE_BASE64`, `UNREEL_KEYSTORE_PASSWORD`,
+  `UNREEL_KEY_ALIAS`, `UNREEL_KEY_PASSWORD`). The key and passwords are in `secrets/` (git-ignored): **never commit or
+  print its contents**.
 
-## Compilar
+## Building
 
 - Stack: Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0, Compose BOM 2024.12.01, JDK 17, `compileSdk`/`targetSdk` 35,
-  `minSdk` 26. Versiones en `gradle/libs.versions.toml`; se pueden actualizar.
-- **Normal:** subir a `main` → pestaña Actions → APK en la release `dev`.
-- Android Studio: File → Open → esta carpeta → Run con el móvil conectado por USB (depuración USB activada).
-- Línea de comandos: `gradle assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`.
-- En Android 13+, para activar la accesibilidad en una app instalada fuera de Play: Ajustes → Aplicaciones → Unreel →
-  ⋮ → "Permitir ajustes restringidos".
+  `minSdk` 26. Versions in `gradle/libs.versions.toml`; they can be updated.
+- **Usual flow:** push to `main` → Actions tab → APK in the `dev` release.
+- Android Studio: File → Open → this folder → Run with the phone connected over USB (USB debugging on).
+- Command line: `gradle assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`.
+- On Android 13+, to enable accessibility for an app installed outside Play: Settings → Apps → Unreel → ⋮ →
+  "Allow restricted settings".
 
-## Hoja de ruta
+## Roadmap
 
-En `ROADMAP.md`: fases con tareas, criterio de "listo cuando" y tabla de funciones de SocialLite. Al terminar una
-tarea, márcala allí (`[x]`) en el mismo commit. Empieza por la Fase 0 (que compile, GitHub, diagnóstico en la app).
+In `ROADMAP.md`: phases with tasks, "done when" criteria and a table of SocialLite features. When you finish a task,
+tick it there (`[x]`) in the same commit. Start with Phase 0 (build, diagnostics, icon).
 
-## Contexto y decisiones
+## Context and decisions
 
-- `docs/investigacion.md`: cómo funciona SocialLite, por qué se descartó iPhone (sin Mac ni cuenta de pago no hay
-  Screen Time/Family Controls) y por qué se eligió Android.
-- `applicationId` = `com.unreel.app`. Cambiarlo después de publicar una versión rompe las actualizaciones; si se
-  cambia, que sea antes de la primera versión pública.
-- Distribución prevista: APK en GitHub Releases y después F-Droid. Google Play es opcional.
+- `docs/research.md`: how SocialLite works, why iPhone was ruled out (no Screen Time/Family Controls without a Mac and
+  a paid developer account) and why Android was chosen.
+- `applicationId` = `com.unreel.app`. Changing it after a release breaks updates; if it changes, do it before the first
+  public release.
+- Planned distribution: APK on GitHub Releases, later F-Droid. Google Play is optional.

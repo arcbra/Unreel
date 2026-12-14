@@ -7,7 +7,7 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
-        <!-- Pantalla principal: estado del servicio y ajustes. -->
+        <!-- Main screen: service status and settings. -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true">
@@ -17,8 +17,8 @@
             </intent-filter>
         </activity>
 
-        <!-- Servicio de accesibilidad: "ve" la pantalla de Instagram y YouTube y bloquea Reels/Shorts.
-             Solo el sistema puede conectarse a él (permiso BIND_ACCESSIBILITY_SERVICE). -->
+        <!-- Accessibility service: "sees" the Instagram and YouTube screens and blocks Reels/Shorts.
+             Only the system can bind to it (BIND_ACCESSIBILITY_SERVICE permission). -->
         <service
             android:name=".service.UnreelAccessibilityService"
             android:exported="true"
