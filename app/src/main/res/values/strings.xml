@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_description">Unreel usa la accesibilidad solo para detectar cuándo abres Reels en Instagram o Shorts en YouTube y sacarte de ahí. Solo actúa en esas dos apps, no guarda lo que hay en pantalla y no envía nada a internet.</string>
+</resources>

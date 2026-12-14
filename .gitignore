@@ -1,0 +1,23 @@
+# Gradle y Android Studio
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Firmas y claves: nunca al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Clave de firma y sus contraseñas (se guardan como secretos de GitHub)
+secrets/
