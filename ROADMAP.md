@@ -31,7 +31,8 @@ diagnostic log can be read without a computer.
 ## v0.1 — Basic blocking
 
 - [~] Block the Reels viewer on Instagram (goes back)
-- [~] Block the Shorts player on YouTube (goes back)
+- [x] Block the Shorts player on YouTube (goes back) — verified 18/12/2026
+- [~] Cover the Reels and Shorts tabs so they can't be seen or tapped; tapping shows "Reels/Shorts are blocked"
 - [ ] Verify and fix the view IDs with diagnostic mode (currently marked `TODO`)
 - [ ] Check there are **no** false positives: YouTube home page with the Shorts row, Instagram feed with regular
       videos, stories, messages, profile
@@ -46,6 +47,7 @@ apps work normally for a whole day.
       the previous screen was a chat and only block when the video changes.
 - [ ] The same for a Short received on YouTube
 - [ ] Unreel's own message when blocking (a short screen instead of the toast)
+- [ ] Cover the Shorts row on the YouTube home page the same way
 
 **Done when:** you can search for a person without seeing Explore, and watch a Reel sent by a friend without being
 able to keep swiping.

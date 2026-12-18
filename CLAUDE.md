@@ -38,6 +38,7 @@ app/src/main/
 ├── res/values/strings.xml                    UI texts (English); values-es/ has the Spanish translation
 └── java/com/unreel/app/
     ├── service/UnreelAccessibilityService.kt The core: detects and presses "back"
+    ├── service/ButtonCover.kt                Overlay that hides and swallows taps on the Reels/Shorts tab
     ├── rules/BlockRule.kt                    List of rules (package + view IDs)
     ├── data/UnreelPrefs.kt                   Settings in SharedPreferences
     ├── data/DiagnosticLog.kt                 Diagnostic mode log (in memory)
@@ -46,14 +47,20 @@ app/src/main/
 
 **How blocking works:** on every Instagram/YouTube event, the service looks for the views in `BlockRule.viewIds`. If
 one is visible and covers ≥ 60 % of the screen height (so a small row of Shorts on the home page isn't mistaken for the
-viewer), it calls `performGlobalAction(GLOBAL_ACTION_BACK)`. There's a 1.5 s cooldown between blocks and content-change
+viewer), it calls `performGlobalAction(GLOBAL_ACTION_BACK)`. It also covers the button that opens Reels/Shorts
+(`BlockRule.entryButtonIds`/`entryButtonLabels`, bottom quarter of the screen only) with a `TYPE_ACCESSIBILITY_OVERLAY`
+rectangle; tapping it shows "Reels/Shorts are blocked". While a cover is shown, a 500 ms timer removes it when another
+app comes to the front (the service gets no events from other apps). There's a 1.5 s cooldown between blocks and content-change
 events are checked at most every 300 ms.
 
 **Diagnostic mode:** when the switch is on, on every screen change the view IDs are stored in `DiagnosticLog` (shown
 on the Unreel screen, with a "Copy all" button) and written to Logcat (tag `UnreelDiag`). Each block is logged too.
 Marc copies the log and pastes it in the chat to adjust the rules.
 
-## Current status (14/12/2026)
+## Current status (18/12/2026)
+
+- Marc now also has Android Studio and tests in its emulator; the phone still gets the GitHub Actions APK.
+- YouTube Shorts blocking verified in the emulator (current YouTube). Instagram not tested yet.
 
 - v0.1 builds on GitHub Actions (first green build on 14/12/2026) but has **not been tested on a phone yet**. Next
   job: Marc installs it and sends the diagnostic log.

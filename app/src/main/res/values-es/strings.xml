@@ -13,10 +13,11 @@
     <string name="section_developers">Para desarrolladores</string>
 
     <string name="rule_instagram_reels_title">Bloquear Reels</string>
-    <string name="rule_instagram_reels_description">Si se abre el visor de Reels, vuelve atrás.</string>
+    <string name="rule_instagram_reels_description">Oculta la pestaña de Reels y, si aun así se abre el visor de Reels, vuelve atrás.</string>
+    <string name="rule_instagram_reels_blocked">Los Reels están bloqueados</string>
     <string name="rule_youtube_shorts_title">Bloquear Shorts</string>
-    <string name="rule_youtube_shorts_description">Si se abre el reproductor de Shorts, vuelve atrás.</string>
-    <string name="blocked_toast">Unreel: %1$s bloqueado</string>
+    <string name="rule_youtube_shorts_description">Oculta la pestaña de Shorts y, si aun así se abre el reproductor de Shorts, vuelve atrás.</string>
+    <string name="rule_youtube_shorts_blocked">Los Shorts están bloqueados</string>
 
     <string name="diagnostic_mode">Modo diagnóstico</string>
     <string name="diagnostic_mode_description">Muestra aquí los identificadores de cada pantalla de Instagram y YouTube (y cada bloqueo). Sirve para arreglar las reglas cuando esas apps cambian.</string>

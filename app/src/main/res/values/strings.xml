@@ -14,10 +14,11 @@
     <string name="section_developers">For developers</string>
 
     <string name="rule_instagram_reels_title">Block Reels</string>
-    <string name="rule_instagram_reels_description">If the Reels viewer opens, go back.</string>
+    <string name="rule_instagram_reels_description">Hides the Reels tab and, if the Reels viewer opens anyway, goes back.</string>
+    <string name="rule_instagram_reels_blocked">Reels are blocked</string>
     <string name="rule_youtube_shorts_title">Block Shorts</string>
-    <string name="rule_youtube_shorts_description">If the Shorts player opens, go back.</string>
-    <string name="blocked_toast">Unreel: %1$s blocked</string>
+    <string name="rule_youtube_shorts_description">Hides the Shorts tab and, if the Shorts player opens anyway, goes back.</string>
+    <string name="rule_youtube_shorts_blocked">Shorts are blocked</string>
 
     <string name="diagnostic_mode">Diagnostic mode</string>
     <string name="diagnostic_mode_description">Shows the view IDs of every Instagram and YouTube screen here (and each block). Use it to fix the rules when those apps change.</string>
