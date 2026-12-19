@@ -18,7 +18,7 @@ import java.util.Locale
  * The entries are technical (view IDs and blocks), so they are not translated.
  */
 object DiagnosticLog {
-    private const val MAX_ENTRIES = 8
+    private const val MAX_ENTRIES = 25
 
     data class Entry(val time: String, val title: String, val lines: List<String>)
 

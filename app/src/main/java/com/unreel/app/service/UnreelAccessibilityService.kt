@@ -29,6 +29,9 @@ class UnreelAccessibilityService : AccessibilityService() {
     private var lastBlockAt = 0L
     private var lastCheckAt = 0L
 
+    /** Diagnostic mode: the last list of view IDs we logged, so we don't log the same one twice. */
+    private var lastLoggedIds: Set<String> = emptySet()
+
     /** One cover per rule, created the first time it's needed. Key: rule id. */
     private val covers = mutableMapOf<String, ButtonCover>()
 
@@ -70,7 +73,7 @@ class UnreelAccessibilityService : AccessibilityService() {
         val root = rootInActiveWindow ?: return
         if (root.packageName?.toString() != packageName) return
 
-        if (isNewScreen && UnreelPrefs.isDiagnosticMode(this)) {
+        if (UnreelPrefs.isDiagnosticMode(this)) {
             logViewIds(root)
         }
 
@@ -187,11 +190,17 @@ class UnreelAccessibilityService : AccessibilityService() {
      * Diagnostic mode: stores the view IDs of the current screen so they can be seen in Unreel
      * (and also writes them to Logcat, filter "tag:UnreelDiag", in case you use Android Studio).
      * Used to discover the new IDs when Instagram or YouTube change.
+     *
+     * Only views that are visible right now are listed, and a new entry is added only when that
+     * list changes. YouTube and Instagram change tabs and screens without opening a new window, so
+     * this catches those changes too (search, chats, the Shorts row on the home page...).
      * Only view IDs and class names are recorded, never on-screen text.
      */
     private fun logViewIds(root: AccessibilityNodeInfo) {
         val ids = linkedSetOf<String>()
         collectViewIds(root, ids, depth = 0)
+        if (ids == lastLoggedIds) return
+        lastLoggedIds = ids
         Log.d(DIAG_TAG, "=== ${root.packageName}: ${ids.size} view IDs ===")
         ids.forEach { Log.d(DIAG_TAG, it) }
         DiagnosticLog.add("Screen of ${root.packageName} (${ids.size} view IDs)", ids.toList())
@@ -199,6 +208,7 @@ class UnreelAccessibilityService : AccessibilityService() {
 
     private fun collectViewIds(node: AccessibilityNodeInfo, out: MutableSet<String>, depth: Int) {
         if (depth > MAX_DIAG_DEPTH || out.size >= MAX_DIAG_IDS) return
+        if (!node.isVisibleToUser) return // Hidden views (and everything inside them) are skipped.
         node.viewIdResourceName?.let { out.add("$it  (${node.className})") }
         for (i in 0 until node.childCount) {
             val child = node.getChild(i) ?: continue

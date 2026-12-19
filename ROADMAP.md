@@ -30,9 +30,9 @@ diagnostic log can be read without a computer.
 
 ## v0.1 — Basic blocking
 
-- [~] Block the Reels viewer on Instagram (goes back)
+- [x] Block the Reels viewer on Instagram (goes back) — verified on a real phone 19/12/2026
 - [x] Block the Shorts player on YouTube (goes back) — verified 18/12/2026
-- [~] Cover the Reels and Shorts tabs so they can't be seen or tapped; tapping shows "Reels/Shorts are blocked"
+- [x] Cover the Reels and Shorts tabs so they can't be seen or tapped; tapping shows "Reels/Shorts are blocked"
 - [ ] Verify and fix the view IDs with diagnostic mode (currently marked `TODO`)
 - [ ] Check there are **no** false positives: YouTube home page with the Shorts row, Instagram feed with regular
       videos, stories, messages, profile
@@ -42,7 +42,11 @@ apps work normally for a whole day.
 
 ## v0.2 — Cleaner Instagram
 
-- [ ] Block **Explore** (the grid in the Search tab), keeping the search bar
+- [ ] Block **Explore** (the grid in the Search tab): opening the Search tab goes straight to "search for someone"
+      (as if you had tapped the search bar), so no loose Reels are shown
+- [ ] **Search results without Reels:** only accounts, places and other static results
+- [ ] Two extra switches under each rule: "Block Reels/Shorts in search" and "Block Reels/Shorts in chats"
+      (Instagram DMs and YouTube's chats)
 - [ ] **Reel received in a message:** allow watching that Reel, but block swiping to the next one. Idea: remember that
       the previous screen was a chat and only block when the video changes.
 - [ ] The same for a Short received on YouTube

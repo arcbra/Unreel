@@ -14,7 +14,7 @@ commercial app SocialLite.
   **Talk to Marc in Spanish** in the chat.
 - Marc is **learning Kotlin with this project**. Explain the why of each change, not just the what, and prefer simple,
   readable code over clever abstractions.
-- He works on Windows. His daily phone is an iPhone; he tests on a **real Android phone** (no emulator).
+- He works on Windows. His daily phone is an iPhone; he tests on a **real Android phone** (and sometimes the Android Studio emulator).
 
 ## Project rules (non-negotiable)
 
@@ -59,18 +59,15 @@ Marc copies the log and pastes it in the chat to adjust the rules.
 
 ## Current status (18/12/2026)
 
-- Marc now also has Android Studio and tests in its emulator; the phone still gets the GitHub Actions APK.
-- YouTube Shorts blocking verified in the emulator (current YouTube). Instagram not tested yet.
-
-- v0.1 builds on GitHub Actions (first green build on 14/12/2026) but has **not been tested on a phone yet**. Next
-  job: Marc installs it and sends the diagnostic log.
-- The view IDs in `BlockRule.kt` come from other projects and are **not verified** against the current Instagram and
-  YouTube versions (marked `TODO`).
+- Marc now also has Android Studio (emulator + phone over USB); the phone can also get the GitHub Actions APK.
+- Verified on a real phone (19/12/2026): Reels and Shorts viewers are blocked and the Reels/Shorts tabs are covered.
+- Next (v0.2): Explore → search, search results without Reels, "in search"/"in chats" switches, cover the Shorts row
+  on the YouTube home page. Waiting for diagnostic logs of those screens.
+- Play Protect blocks installing the APK (sideloaded app using accessibility): turn off Play Protect scanning to install.
 - There's no `gradlew`/`gradle-wrapper.jar`. CI uses a Gradle installed by `gradle/actions/setup-gradle`; if the
   wrapper is needed, generate it with `gradle wrapper`.
-- **Chosen way to test: GitHub Actions** (`.github/workflows/build.yml`). Every push to `main` builds the APK and
-  publishes it to the `dev` release; Marc downloads and installs it from the phone. His PC is short on disk space, so
-  don't count on Android Studio or an emulator.
+- **Ways to test:** GitHub Actions (`.github/workflows/build.yml`): every push to `main` builds the APK and publishes
+  it to the `dev` release, which Marc installs from the phone. He can also Run from Android Studio.
 - Signing: Actions APKs are signed with a fixed key (secrets `UNREEL_KEYSTORE_BASE64`, `UNREEL_KEYSTORE_PASSWORD`,
   `UNREEL_KEY_ALIAS`, `UNREEL_KEY_PASSWORD`). The key and passwords are in `secrets/` (git-ignored): **never commit or
   print its contents**.
